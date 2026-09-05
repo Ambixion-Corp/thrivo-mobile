@@ -30,7 +30,7 @@ export function SignupScreen({ navigation }: any) {
       >
         <ScrollView className="flex-1 px-6 pt-12">
           <View className="mb-8">
-            <Text className="text-4xl font-bold text-white mb-2">Join Thrivo</Text>
+            <Text className="text-4xl font-bold text-white mb-2">Join Unify</Text>
             <Text className="text-base text-zinc-400">Create your account to get started</Text>
           </View>
 
@@ -40,11 +40,11 @@ export function SignupScreen({ navigation }: any) {
               {roles.map((r) => (
                 <TouchableOpacity 
                   key={r.id}
-                  className={`w-[48%] p-4 rounded-xl border ${role === r.id ? 'border-[#00C6D8] bg-[#00C6D8]/10' : 'border-zinc-800 bg-zinc-900'} flex-row items-center gap-2`}
+                  className={`w-[48%] p-4 rounded-xl border ${role === r.id ? 'border-[#38BDF8] bg-[#38BDF8]/10' : 'border-zinc-800 bg-zinc-900'} flex-row items-center gap-2`}
                   onPress={() => setRole(r.id as any)}
                 >
-                  <Ionicons name={r.icon as any} size={18} color={role === r.id ? '#00C6D8' : '#71717a'} />
-                  <Text className={`font-bold ${role === r.id ? 'text-[#00C6D8]' : 'text-zinc-400'}`}>{r.title}</Text>
+                  <Ionicons name={r.icon as any} size={18} color={role === r.id ? '#38BDF8' : '#71717a'} />
+                  <Text className={`font-bold ${role === r.id ? 'text-[#38BDF8]' : 'text-zinc-400'}`}>{r.title}</Text>
                 </TouchableOpacity>
               ))}
             </View>

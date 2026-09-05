@@ -44,7 +44,7 @@ export function TabNavigator() {
           
           return (
             <View className={`${focused ? 'bg-white/10' : ''} p-2 rounded-2xl`}>
-              <Ionicons name={iconName as any} size={24} color={focused ? '#00C6D8' : '#666'} />
+              <Ionicons name={iconName as any} size={24} color={focused ? '#38BDF8' : '#666'} />
             </View>
           );
         },

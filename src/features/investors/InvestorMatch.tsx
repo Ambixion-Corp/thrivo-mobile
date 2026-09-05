@@ -49,7 +49,7 @@ export function InvestorMatch() {
               <TouchableOpacity className="flex-1 bg-white/10 py-4 rounded-2xl items-center justify-center border border-white/5">
                 <Text className="text-white font-bold">Pass</Text>
               </TouchableOpacity>
-              <TouchableOpacity className="flex-1 bg-brand-cyan py-4 rounded-2xl items-center justify-center shadow-[0_0_15px_rgba(0,198,216,0.4)]">
+              <TouchableOpacity className="flex-1 bg-brand-cyan py-4 rounded-2xl items-center justify-center shadow-[0_0_15px_rgba(56, 189, 248,0.4)]">
                 <Text className="text-brand-dark font-black">Request Intro</Text>
               </TouchableOpacity>
             </View>

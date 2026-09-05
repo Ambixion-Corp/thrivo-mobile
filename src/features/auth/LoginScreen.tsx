@@ -21,7 +21,7 @@ export function LoginScreen({ navigation }: any) {
       >
         <View className="mb-12">
           <Text className="text-4xl font-bold text-white mb-2">Welcome Back</Text>
-          <Text className="text-base text-zinc-400">Sign in to continue to Thrivo</Text>
+          <Text className="text-base text-zinc-400">Sign in to continue to Unify</Text>
         </View>
 
         <View className="space-y-4">
@@ -51,10 +51,21 @@ export function LoginScreen({ navigation }: any) {
           </View>
 
           <TouchableOpacity 
-            className="w-full bg-[#00C6D8] rounded-xl py-4 mt-8 flex items-center justify-center"
+            className="w-full bg-[#38BDF8] rounded-xl py-4 mt-8 flex items-center justify-center"
             onPress={handleLogin}
           >
             <Text className="text-black font-bold text-base">Sign In</Text>
+          </TouchableOpacity>
+          
+          <TouchableOpacity 
+            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-4 mt-2 flex flex-row items-center justify-center space-x-2"
+            onPress={() => {
+              // BiometricPrompt Mock
+              alert("FaceID / Biometric Authenticated Successfully!");
+              login('biometric@unify.io', 'founder');
+            }}
+          >
+            <Text className="text-white font-bold text-base ml-2">Sign in with FaceID</Text>
           </TouchableOpacity>
         </View>
 

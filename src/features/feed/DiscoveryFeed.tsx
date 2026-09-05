@@ -9,16 +9,18 @@ import { useAppStore } from '../../store/useAppStore';
 const { height: SCREEN_HEIGHT, width: SCREEN_WIDTH } = Dimensions.get('window');
 
 export function DiscoveryFeed() {
-  const { data: feedData, isLoading } = useFeedQuery();
+  const { data, isLoading, hasNextPage, fetchNextPage, isFetchingNextPage } = useFeedQuery();
   const { theme } = useAppStore();
 
-  if (isLoading || !feedData) {
+  if (isLoading || !data) {
     return (
       <View style={{ flex: 1, backgroundColor: theme === 'dark' ? '#0A0A0A' : '#FFFFFF', justifyContent: 'center', alignItems: 'center' }}>
-        <ActivityIndicator size="large" color="#00C6D8" />
+        <ActivityIndicator size="large" color="#38BDF8" />
       </View>
     );
   }
+
+  const feedData = data.pages.flatMap(page => page.items);
 
   const renderItem = ({ item }: { item: StartupFeedItem }) => (
     <View style={{ height: SCREEN_HEIGHT, width: SCREEN_WIDTH, backgroundColor: '#0A0A0A' }}>
@@ -34,6 +36,9 @@ export function DiscoveryFeed() {
 
       <SafeAreaView style={styles.contentContainer}>
         {/* Top Gradient/Header area could go here */}
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>Unify <Text style={styles.proBadge}>PRO</Text></Text>
+        </View>
         
         {/* Main Content Area (Bottom) */}
         <View style={styles.bottomContainer}>
@@ -42,7 +47,7 @@ export function DiscoveryFeed() {
             <Text style={styles.descriptionText} numberOfLines={2}>{item.description}</Text>
             
             <TouchableOpacity style={styles.pillButton}>
-              <Ionicons name="flash" size={16} color="#8DEE5F" />
+              <Ionicons name="flash" size={16} color="#60A5FA" />
               <Text style={styles.pillText}>Fund Pitch</Text>
             </TouchableOpacity>
           </View>
@@ -87,12 +92,43 @@ export function DiscoveryFeed() {
         pagingEnabled
         showsVerticalScrollIndicator={false}
         decelerationRate="fast"
+        onEndReached={() => {
+          if (hasNextPage && !isFetchingNextPage) {
+            fetchNextPage();
+          }
+        }}
+        onEndReachedThreshold={0.5}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: 'black',
+  },
+  header: {
+    position: 'absolute',
+    top: 50,
+    left: 20,
+    zIndex: 10,
+  },
+  headerTitle: {
+    color: 'white',
+    fontSize: 24,
+    fontWeight: '900',
+  },
+  proBadge: {
+    color: 'black',
+    backgroundColor: '#38BDF8',
+    fontSize: 10,
+    fontWeight: 'bold',
+    paddingHorizontal: 4,
+    paddingVertical: 2,
+    borderRadius: 4,
+    overflow: 'hidden',
+  },
   contentContainer: {
     flex: 1,
     justifyContent: 'flex-end',

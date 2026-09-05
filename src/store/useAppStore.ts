@@ -38,7 +38,7 @@ export const useAppStore = create<AppState>()(
       setActiveCategory: (category) => set({ activeCategory: category }),
     }),
     {
-      name: 'thrivo-app-storage',
+      name: 'unify-app-storage',
       storage: createJSONStorage(() => zustandStorage),
     }
   )
