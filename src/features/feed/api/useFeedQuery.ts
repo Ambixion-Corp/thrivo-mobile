@@ -1,5 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { fetchApi } from '../../../lib/apiClient';
+import { API_ROUTES } from '../../../config/api';
 
 export interface StartupFeedItem {
   id: string;
@@ -15,49 +16,64 @@ export interface StartupFeedItem {
 const mockFeedData: StartupFeedItem[] = [
   {
     id: '1',
-    name: 'Founder',
-    handle: '@Founder0',
-    description: 'Building the future of sustainable architecture. We use AI to optimize material usage, cutting waste by 30%.',
+    name: 'Aether AI',
+    handle: '@aether_ai',
+    description: 'Autonomous edge inference engines reducing LLM cloud compute costs by 74%. Raising $3.5M Seed.',
     videoUrl: 'https://images.unsplash.com/photo-1541888079634-9134a652e008?auto=format&fit=crop&w=800&q=80',
-    likes: 1174,
-    comments: 39,
+    likes: 1240,
+    comments: 89,
     founderAvatar: 'https://i.pravatar.cc/150?img=11',
   },
   {
     id: '2',
-    name: 'Sarah',
-    handle: '@SarahTech',
-    description: 'Revolutionizing remote work with our new virtual collaboration platform. Say goodbye to zoom fatigue.',
-    videoUrl: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80',
-    likes: 892,
-    comments: 12,
-    founderAvatar: 'https://i.pravatar.cc/150?img=5',
-  }
+    name: 'Kinetix Bio',
+    handle: '@kinetix_bio',
+    description: 'Programmable lipid nanoparticles for targeted mRNA therapeutics. Backed by top biotech angels.',
+    videoUrl: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
+    likes: 850,
+    comments: 42,
+    founderAvatar: 'https://i.pravatar.cc/150?img=32',
+  },
 ];
 
 export const useFeedQuery = () => {
   return useInfiniteQuery({
     queryKey: ['feed'],
     initialPageParam: 1,
-    queryFn: async ({ pageParam = 1 }): Promise<{ items: StartupFeedItem[], nextCursor?: number }> => {
+    queryFn: async ({ pageParam = 1 }): Promise<{ items: StartupFeedItem[]; nextCursor?: number }> => {
       try {
         const response = await fetchApi(`/discovery/startups?page=${pageParam}&limit=10`);
-        const items = response.data.map((startup: any) => ({
+        const items: StartupFeedItem[] = (response.data || []).map((startup: any) => ({
           id: startup.id,
           name: startup.company_name || 'Unnamed',
           handle: `@${startup.company_name?.replace(/\s+/g, '').toLowerCase() || 'startup'}`,
           description: startup.startup_description || 'We are building the future.',
-          videoUrl: startup.pitch_video_url || 'https://images.unsplash.com/photo-1541888079634-9134a652e008?auto=format&fit=crop&w=800&q=80',
-          likes: Math.floor(Math.random() * 1000), // Mocked for now
-          comments: Math.floor(Math.random() * 100), // Mocked for now
+          videoUrl:
+            startup.pitch_video_url ||
+            'https://images.unsplash.com/photo-1541888079634-9134a652e008?auto=format&fit=crop&w=800&q=80',
+          likes: Math.floor(Math.random() * 1000),
+          comments: Math.floor(Math.random() * 100),
           founderAvatar: startup.logo_url || 'https://i.pravatar.cc/150?img=11',
         }));
-        
+
         return {
           items: items.length > 0 ? items : mockFeedData,
-          nextCursor: pageParam < response.meta.totalPages ? pageParam + 1 : undefined,
+          nextCursor:
+            response.meta && pageParam < response.meta.totalPages ? pageParam + 1 : undefined,
         };
-      } catch (e) {
+      } catch {
+        try {
+          const fallbackResponse = await fetch(API_ROUTES.feed);
+          if (fallbackResponse.ok) {
+            const fallbackItems: StartupFeedItem[] = await fallbackResponse.json();
+            return {
+              items: fallbackItems.length > 0 ? fallbackItems : mockFeedData,
+              nextCursor: undefined,
+            };
+          }
+        } catch {
+          // Ignore and return mockFeedData
+        }
         return {
           items: mockFeedData,
           nextCursor: undefined,
