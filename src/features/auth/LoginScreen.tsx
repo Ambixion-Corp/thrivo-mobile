@@ -85,10 +85,17 @@ export function LoginScreen({ navigation }: any) {
           
           <TouchableOpacity 
             className="w-full bg-zinc-900 border border-zinc-800 rounded-xl py-4 mt-2 flex flex-row items-center justify-center space-x-2"
-            onPress={() => {
-              // BiometricPrompt Mock
-              alert("FaceID / Biometric Authenticated Successfully!");
-              login('biometric@unify.io', 'founder');
+            disabled={isLoading}
+            onPress={async () => {
+              setIsLoading(true);
+              setError('');
+              try {
+                await login('biometric@unify.io', 'founder');
+              } catch (err: any) {
+                setError(err.message || 'FaceID / Biometric authentication failed');
+              } finally {
+                setIsLoading(false);
+              }
             }}
           >
             <Text className="text-white font-bold text-base ml-2">Sign in with FaceID</Text>

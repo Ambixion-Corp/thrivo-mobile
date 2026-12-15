@@ -23,7 +23,7 @@ export const useCreatorQuery = (id: string) => {
           name: 'Creator', // Needs join for real name
           handle: `@creator_${id.substring(0, 4)}`,
           bio: backendData.bio || 'Creating tech content.',
-          avatarUrl: 'https://i.pravatar.cc/300?img=5',
+          avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&auto=format&fit=crop&q=80',
           coverUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80',
           reach: `${backendData.audience_size || 50000}`,
           platform: backendData.primary_platform || 'YouTube',
@@ -35,7 +35,7 @@ export const useCreatorQuery = (id: string) => {
           name: 'Justine Ezarik',
           handle: '@ijustine',
           bio: 'Tech & Lifestyle Creator',
-          avatarUrl: 'https://i.pravatar.cc/300?img=5',
+          avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&auto=format&fit=crop&q=80',
           coverUrl: 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80',
           reach: '7M',
           platform: 'YouTube / Instagram',

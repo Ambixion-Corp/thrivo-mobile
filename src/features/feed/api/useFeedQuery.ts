@@ -22,7 +22,7 @@ const mockFeedData: StartupFeedItem[] = [
     videoUrl: 'https://images.unsplash.com/photo-1541888079634-9134a652e008?auto=format&fit=crop&w=800&q=80',
     likes: 1240,
     comments: 89,
-    founderAvatar: 'https://i.pravatar.cc/150?img=11',
+    founderAvatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
   },
   {
     id: '2',
@@ -32,7 +32,7 @@ const mockFeedData: StartupFeedItem[] = [
     videoUrl: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80',
     likes: 850,
     comments: 42,
-    founderAvatar: 'https://i.pravatar.cc/150?img=32',
+    founderAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
   },
 ];
 
@@ -53,7 +53,7 @@ export const useFeedQuery = () => {
             'https://images.unsplash.com/photo-1541888079634-9134a652e008?auto=format&fit=crop&w=800&q=80',
           likes: Math.floor(Math.random() * 1000),
           comments: Math.floor(Math.random() * 100),
-          founderAvatar: startup.logo_url || 'https://i.pravatar.cc/150?img=11',
+          founderAvatar: startup.logo_url || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80',
         }));
 
         return {

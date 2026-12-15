@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, Image, TouchableOpacity, StyleSheet, Dimensions, ActivityIndicator } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
+import { FlashList, ListRenderItem } from '@shopify/flash-list';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFeedQuery, StartupFeedItem } from './api/useFeedQuery';
@@ -22,7 +22,7 @@ export function DiscoveryFeed() {
 
   const feedData = data.pages.flatMap(page => page.items);
 
-  const renderItem = ({ item }: { item: StartupFeedItem }) => (
+  const renderItem: ListRenderItem<StartupFeedItem> = ({ item }) => (
     <View style={{ height: SCREEN_HEIGHT, width: SCREEN_WIDTH, backgroundColor: '#0A0A0A' }}>
       {/* Background Video Placeholder */}
       <Image 
@@ -83,12 +83,9 @@ export function DiscoveryFeed() {
 
   return (
     <View style={{ flex: 1, backgroundColor: '#0A0A0A' }}>
-      {/* @ts-ignore */}
       <FlashList
         data={feedData}
         renderItem={renderItem}
-        // @ts-expect-error FlashList types mismatch
-        estimatedItemSize={SCREEN_HEIGHT}
         pagingEnabled
         showsVerticalScrollIndicator={false}
         decelerationRate="fast"
@@ -138,7 +135,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingBottom: 20, // Tab bar padding consideration
+    paddingBottom: 96, // Tab bar padding consideration
   },
   infoContainer: {
     flex: 1,
